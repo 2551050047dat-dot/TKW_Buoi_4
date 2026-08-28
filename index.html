@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>eFootball Hub — Cổng thông tin & Cơ sở dữ liệu eFootball</title>
+  <meta name="description" content="eFootball Hub: Tra cứu chỉ số cầu thủ, mô phỏng nâng điểm Progression Points, so sánh cầu thủ và xây dựng đội hình chuẩn Meta eFootball 2026." />
+  <meta property="og:title" content="eFootball Hub — Cổng thông tin & Cơ sở dữ liệu eFootball" />
+  <meta property="og:description" content="eFootball Hub: Tra cứu chỉ số cầu thủ, mô phỏng nâng điểm Progression Points, so sánh cầu thủ và xây dựng đội hình chuẩn Meta eFootball 2026." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Chống nháy trắng khi tải trang tối -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (theme === "dark" || (!theme && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+
+  <!-- BUỔI 4 · Tính năng 2 — mốc theo dõi cuộn trang -->
+  <div id="nav-sentinel" aria-hidden="true" class="h-px w-full"></div>
+
+  <!-- Link bỏ qua điều hướng: chỉ hiện khi người dùng nhấn Tab -->
+  <a href="#main"
+     id="skip-to-main"
+     class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
+    Bỏ qua đến nội dung chính
+  </a>
+
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+         aria-label="Điều hướng chính">
+
+      <!-- Logo -->
+      <a href="./index.html" class="flex items-center gap-3" id="nav-logo">
+        <span class="grid h-8 w-8 place-items-center bg-brand-600 rotate-45 text-white transition-transform hover:rotate-90">
+          <span class="-rotate-45 font-display text-sm font-bold">eF</span>
+        </span>
+        <span class="font-display text-xl font-bold tracking-[0.2em] uppercase">eFootball Hub</span>
+      </a>
+
+      <!-- Menu desktop -->
+      <ul class="hidden items-center gap-8 text-[11px] font-semibold uppercase tracking-widest lg:flex">
+        <li><a href="./index.html#tinh-nang" class="link-nav">Tính năng</a></li>
+        <li><a href="./index.html#cach-hoat-dong" class="link-nav">Cách hoạt động</a></li>
+        <li><a href="./pricing.html" class="link-nav">Gói Pro & eCoins</a></li>
+        <li><a href="./contact.html" class="link-nav">Liên hệ & Hỗ trợ</a></li>
+        <li><a href="./app.html" class="link-nav font-bold text-accent-500 hover:text-ink dark:text-accent-400">Database Cầu thủ</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Nút bật/tắt nền tối -->
+        <button type="button" id="nut-nen-toi"
+                class="grid h-10 w-10 place-items-center border border-line hover:border-ink transition-colors"
+                aria-pressed="false" aria-label="Chuyển nền sáng / nền tối">
+          <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+          </svg>
+        </button>
+
+        <a href="./app.html" class="btn btn-primary hidden lg:inline-flex">Khám phá Database</a>
+
+        <!-- Nút hamburger -->
+        <button type="button"
+                id="btn-hamburger"
+                class="grid h-10 w-10 place-items-center border border-line lg:hidden"
+                aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="nav-mobile" class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden">
+      <ul class="flex flex-col gap-1 text-base font-medium">
+        <li><a href="./index.html#tinh-nang" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Tính năng</a></li>
+        <li><a href="./index.html#cach-hoat-dong" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Cách hoạt động</a></li>
+        <li><a href="./pricing.html" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Gói Pro & eCoins</a></li>
+        <li><a href="./contact.html" class="block rounded-lg px-3 py-2.5 hover:bg-surface-alt">Liên hệ & Hỗ trợ</a></li>
+        <li><a href="./app.html" class="block rounded-lg px-3 py-2.5 font-semibold text-brand-600 hover:bg-surface-alt dark:text-brand-300">Database Cầu thủ</a></li>
+      </ul>
+      <a href="./app.html" class="btn btn-primary btn-lg mt-4 w-full">Khám phá Database</a>
+    </div>
+  </header>
+
+
+  <main id="main">
+
+    <!-- ============================================================
+         HERO
+         ============================================================ -->
+    <section class="section grid items-center gap-14 lg:grid-cols-2 lg:gap-16"
+             aria-labelledby="hero-title">
+
+      <div>
+        <p class="eyebrow">CƠ SỞ DỮ LIỆU eFOOTBALL 2026 // ESTABLISHED 2026</p>
+
+        <h1 id="hero-title" class="mt-4 text-4xl font-light leading-[1.1] sm:text-5xl lg:text-6xl tracking-tight">
+          Tra cứu chỉ số chuẩn xác.<br />
+          Xây dựng đội hình <span class="font-medium italic">chuẩn Meta.</span>
+        </h1>
+
+        <p class="mt-6 max-w-lg text-lg text-muted leading-relaxed">
+          eFootball Hub thay thế việc mò mẫm điểm cộng thủ công. Tra cứu chỉ số tối đa,
+          mô phỏng nâng điểm Progression Points, so sánh cầu thủ và chọn lối đá HLV tối ưu ngay trên mọi thiết bị.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-4">
+          <a href="./app.html" class="btn btn-primary btn-lg">Khám phá Database</a>
+          <a href="#cach-hoat-dong" class="btn btn-ghost btn-lg">Xem cách hoạt động</a>
+        </div>
+
+        <p class="mt-5 text-xs font-mono uppercase tracking-widest text-muted">
+          Cập nhật thứ Năm hàng tuần · Hỗ trợ Mobile & Console/PC · Tiếng Việt 100%
+        </p>
+      </div>
+
+      <!-- Khối đặc trưng: thẻ cầu thủ hình học kiến trúc -->
+      <div class="ticket mx-auto max-w-sm" id="hero-ticket">
+        <div class="flex items-start justify-between">
+          <div>
+            <p class="text-[10px] font-mono font-bold uppercase tracking-[0.25em] text-muted">01 // THẺ TIÊU BIỂU</p>
+            <p class="font-display text-lg font-bold">EF-2026-LM10</p>
+          </div>
+          <span class="badge font-mono border border-line bg-amber-500/10 text-amber-500 dark:text-amber-400">Big Time Boost</span>
+        </div>
+
+        <dl class="mt-6 space-y-3 border-t border-line pt-5 text-sm">
+          <div class="flex justify-between">
+            <dt class="text-muted text-xs uppercase tracking-wider">Cầu thủ</dt>
+            <dd class="font-medium">Lionel Messi (2015 Barcelona)</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-muted text-xs uppercase tracking-wider">Vị trí / Lối chơi</dt>
+            <dd class="font-medium">RWF / Roaming Flank</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-muted text-xs uppercase tracking-wider">OVR Gốc / Max Boost</dt>
+            <dd class="font-mono font-bold text-accent-500 dark:text-accent-400">98 OVR / 105 OVR</dd>
+          </div>
+          <div class="flex justify-between">
+            <dt class="text-muted text-xs uppercase tracking-wider">Chiến thuật HLV</dt>
+            <dd class="font-mono font-medium">Quick Counter (88)</dd>
+          </div>
+        </dl>
+
+        <div class="mt-5 flex items-end justify-between border-t border-line pt-5">
+          <span class="text-xs uppercase tracking-wider text-muted">Định giá chuyển nhượng</span>
+          <span class="font-display text-2xl font-bold text-ink dark:text-ink-invert">2.500.000 GP</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- === DẢI CỘNG ĐỒNG & GIẢI ĐẤU ============================= -->
+    <section class="border-y border-line bg-surface-alt" aria-labelledby="doitac-title">
+      <div class="section py-12 sm:py-16">
+        <h2 id="doitac-title" class="text-center text-[10px] font-bold uppercase tracking-[0.35em] text-muted">
+          Được tin dùng bởi hơn 45.000 game thủ và các CLB eSports sinh viên
+        </h2>
+
+        <ul class="mt-8 flex flex-wrap items-center justify-center gap-x-12 gap-y-6
+                   font-display text-xs sm:text-sm font-bold uppercase tracking-[0.2em] text-muted">
+          <li class="border-b border-transparent hover:border-ink transition-colors pb-1">CLB eSports ĐH Mở TP.HCM</li>
+          <li class="border-b border-transparent hover:border-ink transition-colors pb-1">eFootball Vietnam Community</li>
+          <li class="border-b border-transparent hover:border-ink transition-colors pb-1">Saigon Gamers League</li>
+          <li class="border-b border-transparent hover:border-ink transition-colors pb-1">Hanoi Pro eFootball</li>
+          <li class="border-b border-transparent hover:border-ink transition-colors pb-1">Mekong Delta eCup</li>
+        </ul>
+      </div>
+    </section>
+
+
+    <!-- === TÍNH NĂNG ========================================== -->
+    <section id="tinh-nang" data-reveal class="section" aria-labelledby="tinh-nang-title">
+      <div class="max-w-2xl">
+        <p class="eyebrow">02 // Tính năng cốt lõi</p>
+        <h2 id="tinh-nang-title" class="mt-4 text-3xl font-light sm:text-4xl tracking-tight">
+          Ba công cụ cốt lõi mà tuyển thủ nào cũng <span class="font-medium italic">cần khi leo rank</span>
+        </h2>
+        <p class="mt-4 text-lg text-muted">
+          Không có tính năng rườm rà. Mỗi công cụ giải quyết bài toán tối ưu đội hình và nâng cao tỉ lệ thắng trận.
+        </p>
+      </div>
+
+      <ul class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <li class="card">
+          <span class="grid h-10 w-10 place-items-center border border-line bg-surface-alt text-ink dark:text-ink-invert font-mono text-xs font-bold">
+            01
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold">Cơ sở dữ liệu cầu thủ Real-time</h3>
+          <p class="mt-2 text-muted">Toàn bộ chỉ số chi tiết, kỹ năng ẩn (Double Touch, One-touch Pass...), form thi đấu A/B/C hàng tuần được cập nhật tự động.</p>
+        </li>
+        <li class="card">
+          <span class="grid h-10 w-10 place-items-center border border-line bg-surface-alt text-ink dark:text-ink-invert font-mono text-xs font-bold">
+            02
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold">Mô phỏng nâng điểm & Build Squad</h3>
+          <p class="mt-2 text-muted">Tối ưu hóa điểm cộng từng chỉ số (Tốc độ, Dứt điểm, Chuyền bóng) để đạt OVR cao nhất hoặc phù hợp phong cách cá nhân.</p>
+        </li>
+        <li class="card">
+          <span class="grid h-10 w-10 place-items-center border border-line bg-surface-alt text-ink dark:text-ink-invert font-mono text-xs font-bold">
+            03
+          </span>
+          <h3 class="mt-5 font-display text-lg font-bold">Phân tích HLV & Chiến thuật Meta</h3>
+          <p class="mt-2 text-muted">Đánh giá độ tương thích HLV (Quick Counter, Possession, Long Ball Counter), kích hoạt Boost +2 chỉ số toàn đội hình.</p>
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- === CÁCH HOẠT ĐỘNG ===================================== -->
+    <section id="cach-hoat-dong" data-reveal class="section" aria-labelledby="cach-title">
+      <div class="max-w-2xl">
+        <p class="eyebrow">03 // Quy trình hoạt động</p>
+        <h2 id="cach-title" class="mt-4 text-3xl font-light sm:text-4xl tracking-tight">Một bản cập nhật ra mắt, <span class="font-medium italic">ba bước làm chủ Meta</span></h2>
+      </div>
+
+      <ol class="mt-14 grid gap-6 sm:grid-cols-3">
+        <li class="card">
+          <span class="badge font-mono border border-line">01 // BƯỚC 01</span>
+          <h3 class="mt-4 font-display text-lg font-bold">Tra cứu thẻ cầu thủ</h3>
+          <p class="mt-2 text-muted">Nhập tên hoặc lọc theo vị trí và loại thẻ (Epic Boost, Show Time, POTW) vừa xuất hiện trong bản bảo trì thứ Năm.</p>
+        </li>
+        <li class="card">
+          <span class="badge font-mono border border-line">02 // BƯỚC 02</span>
+          <h3 class="mt-4 font-display text-lg font-bold">Phân bổ Progression Points</h3>
+          <p class="mt-2 text-muted">Mô phỏng điểm cộng theo các lối đá. Xem trước chỉ số sau khi nhận Boost từ HLV và chỉ số kỹ năng trong game.</p>
+        </li>
+        <li class="card">
+          <span class="badge font-mono border border-line">03 // BƯỚC 03</span>
+          <h3 class="mt-4 font-display text-lg font-bold">Lưu đội hình & Leo Rank</h3>
+          <p class="mt-2 text-muted">Lưu thẻ vào danh mục đội hình, so sánh chỉ số tương quan và tự tin bước vào chuỗi trận leo Division 1.</p>
+        </li>
+      </ol>
+    </section>
+
+
+    <!-- === SỐ LIỆU ============================================ -->
+    <section class="section" aria-labelledby="solieu-title">
+      <h2 id="solieu-title" class="sr-only">Số liệu cộng đồng</h2>
+
+      <dl class="grid gap-10 border border-line bg-white dark:bg-surface-dark-alt px-6 py-12
+                 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-line">
+        <div class="flex flex-col px-6 text-center">
+          <dt class="order-2 mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Game thủ tra cứu mỗi ngày</dt>
+          <dd class="font-display text-5xl font-light tracking-tight text-ink dark:text-ink-invert">45.000+</dd>
+        </div>
+        <div class="flex flex-col px-6 text-center">
+          <dt class="order-2 mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Lượt tra cứu thẻ trong năm 2025</dt>
+          <dd class="font-display text-5xl font-light tracking-tight text-ink dark:text-ink-invert">3,8M</dd>
+        </div>
+        <div class="flex flex-col px-6 text-center">
+          <dt class="order-2 mt-3 text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Thời gian tìm bản build tối ưu</dt>
+          <dd class="font-display text-5xl font-light tracking-tight text-ink dark:text-ink-invert">30<span class="text-2xl font-normal">s</span></dd>
+        </div>
+      </dl>
+    </section>
+
+
+    <!-- === CẢM NHẬN SLIDER ==================================== -->
+    <section class="section" aria-labelledby="camnhan-title">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">04 // Đánh giá cộng đồng</p>
+          <h2 id="camnhan-title" class="mt-4 text-3xl font-light sm:text-4xl tracking-tight">Tuyển thủ & Game thủ <span class="font-medium italic">nói gì</span></h2>
+        </div>
+        <p class="text-xs uppercase tracking-widest font-mono text-muted">VERIFIED REVIEWS // DIVISION 1</p>
+      </div>
+
+      <!-- BUỔI 4 · Tính năng 6 — slider tự viết, không thư viện -->
+      <div id="slider-camnhan" class="slider mt-14" role="group" aria-roledescription="băng chuyền"
+           aria-label="Cảm nhận người dùng" tabindex="0">
+        <div class="slider-viewport">
+          <ul class="slider-track" data-slider-track>
+            <li class="slider-slide" data-slide>
+              <figure class="card flex h-full flex-col">
+                <blockquote class="text-lg leading-relaxed text-ink/90 dark:text-ink-invert/90">
+                  “Trước đây mỗi lần ra thẻ Epic mới là mình phải mò mẫm cách cộng điểm trên Reddit hay nhóm Facebook. Giờ có eFootball Hub chỉ mất 1 phút là có bản build chuẩn Meta leo thẳng Division 1.”
+                </blockquote>
+                <figcaption class="mt-auto flex flex-col gap-1 border-t border-line pt-5 text-sm">
+                  <span class="font-bold text-xs uppercase tracking-wider">Nguyễn Hoàng Long</span>
+                  <cite class="not-italic text-[11px] uppercase tracking-wider text-muted font-mono">Top 100 Division // eFootball Vietnam</cite>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="slider-slide" data-slide>
+              <figure class="card flex h-full flex-col">
+                <blockquote class="text-lg leading-relaxed text-ink/90 dark:text-ink-invert/90">
+                  “Tính năng so sánh chỉ số hai trung vệ cực kỳ trực quan. Đội tuyển sinh viên bên mình nhờ tối ưu điểm thể lực và phòng ngự mà vô địch giải OU eSports Cup.”
+                </blockquote>
+                <figcaption class="mt-auto flex flex-col gap-1 border-t border-line pt-5 text-sm">
+                  <span class="font-bold text-xs uppercase tracking-wider">Lê Tuấn Kiệt</span>
+                  <cite class="not-italic text-[11px] uppercase tracking-wider text-muted font-mono">Đội trưởng CLB eSports // ĐH Mở TP.HCM</cite>
+                </figcaption>
+              </figure>
+            </li>
+            <li class="slider-slide" data-slide>
+              <figure class="card flex h-full flex-col">
+                <blockquote class="text-lg leading-relaxed text-ink/90 dark:text-ink-invert/90">
+                  “Giao diện phong cách Geometric Balance cực kỳ hiện đại, tra cứu trên điện thoại cực mượt trong lúc chờ ghép trận. Một công cụ không thể thiếu của cộng đồng game thủ.”
+                </blockquote>
+                <figcaption class="mt-auto flex flex-col gap-1 border-t border-line pt-5 text-sm">
+                  <span class="font-bold text-xs uppercase tracking-wider">Trần Minh Quang</span>
+                  <cite class="not-italic text-[11px] uppercase tracking-wider text-muted font-mono">Caster & Creator // Sài Gòn League</cite>
+                </figcaption>
+              </figure>
+            </li>
+          </ul>
+        </div>
+
+        <div class="mt-6 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2" data-slider-dots></div>
+          <div class="flex items-center gap-2">
+            <button type="button" data-slider-prev class="slider-nav" aria-label="Cảm nhận trước">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+            </button>
+            <button type="button" data-slider-next class="slider-nav" aria-label="Cảm nhận tiếp theo">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                   stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- === BẢNG GIÁ =========================================== -->
+    <section id="bang-gia" data-reveal class="section" aria-labelledby="gia-title">
+      <div class="max-w-2xl">
+        <p class="eyebrow">05 // Gói Pro & eCoins</p>
+        <h2 id="gia-title" class="mt-4 text-3xl font-light sm:text-4xl tracking-tight">Nâng cấp tài khoản <span class="font-medium italic">leo Rank chuyên nghiệp</span></h2>
+        <p class="mt-4 text-lg text-muted">Mở khóa công cụ phân tích HLV chuyên sâu, lưu trữ đội hình không giới hạn và nhận thông tin rò rỉ thẻ sớm.</p>
+
+        <!-- BUỔI 4 · Tính năng 5 — công tắc Tháng / Năm -->
+        <div class="mt-8 flex items-center gap-3">
+          <span id="nhan-thang" class="text-xs font-bold uppercase tracking-wider">Trả theo tháng</span>
+          <button type="button" id="cong-tac-gia" role="switch" aria-checked="false"
+                  aria-labelledby="nhan-thang nhan-nam"
+                  class="cong-tac">
+            <span class="cong-tac-num" aria-hidden="true"></span>
+          </button>
+          <span id="nhan-nam" class="text-xs font-bold uppercase tracking-wider">
+            Trả theo năm <span class="badge ml-1 bg-surface-alt border border-line text-ink dark:text-ink-invert font-mono text-[10px]">Tiết kiệm 20%</span>
+          </span>
+        </div>
+      </div>
+
+      <ul class="mt-14 grid items-stretch gap-6 lg:grid-cols-3">
+        <li class="card flex h-full flex-col">
+          <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-muted">PLAN 01</p>
+          <h3 class="mt-1 font-display text-lg font-bold">Starter Hub</h3>
+          <p class="mt-1 text-sm text-muted">Dành cho game thủ leo rank cơ bản, lưu 2 đội hình.</p>
+          <p class="mt-6 font-display text-4xl font-light tracking-tight text-ink dark:text-ink-invert"><span data-price data-monthly="390000" data-yearly="3744000">390.000 ₫</span><span data-price-unit class="font-body text-xs font-medium uppercase tracking-wider text-muted"> / tháng</span></p>
+
+          <ul class="mb-8 mt-6 flex flex-col gap-3 border-t border-line pt-6 text-sm">
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              2 đội hình lưu trữ
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              Tra cứu cơ sở dữ liệu không giới hạn
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              Gợi ý nâng điểm Auto Meta
+            </li>
+          </ul>
+
+          <a href="./contact.html" class="btn btn-ghost mt-auto w-full">Chọn gói này</a>
+        </li>
+
+        <li class="card relative flex h-full flex-col border-2 border-brand-600 dark:border-accent-400">
+          <span class="badge absolute -top-3 left-6 bg-brand-600 text-white font-mono text-[10px] uppercase tracking-widest dark:bg-accent-400 dark:text-brand-900">Được chọn nhiều nhất</span>
+
+          <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-muted">PLAN 02</p>
+          <h3 class="mt-1 font-display text-lg font-bold">Pro Scout</h3>
+          <p class="mt-1 text-sm text-muted">Dành cho tuyển thủ Division 1, đầy đủ phân tích HLV.</p>
+          <p class="mt-6 font-display text-4xl font-light tracking-tight text-ink dark:text-ink-invert"><span data-price data-monthly="890000" data-yearly="8544000">890.000 ₫</span><span data-price-unit class="font-body text-xs font-medium uppercase tracking-wider text-muted"> / tháng</span></p>
+
+          <ul class="mb-8 mt-6 flex flex-col gap-3 border-t border-line pt-6 text-sm">
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              10 đội hình lưu trữ
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              Mọi tính năng của gói Starter
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              So sánh đối đầu 2-4 cầu thủ cùng lúc
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              Cảnh báo phong độ Live Update hàng tuần
+            </li>
+          </ul>
+
+          <a href="./contact.html" class="btn btn-primary mt-auto w-full">Chọn gói này</a>
+        </li>
+
+        <li class="card flex h-full flex-col">
+          <p class="text-[10px] font-mono font-bold uppercase tracking-widest text-muted">PLAN 03</p>
+          <h3 class="mt-1 font-display text-lg font-bold">Clan & eSports Team</h3>
+          <p class="mt-1 text-sm text-muted">Dành cho CLB giải đấu eSports, không giới hạn đội hình.</p>
+          <p class="mt-6 font-display text-4xl font-light tracking-tight text-ink dark:text-ink-invert"><span data-price data-monthly="1990000" data-yearly="19104000">1.990.000 ₫</span><span data-price-unit class="font-body text-xs font-medium uppercase tracking-wider text-muted"> / tháng</span></p>
+
+          <ul class="mb-8 mt-6 flex flex-col gap-3 border-t border-line pt-6 text-sm">
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              Không giới hạn đội hình lưu trữ
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              Mọi tính năng của gói Pro Scout
+            </li>
+            <li class="flex items-start gap-2.5">
+              <svg class="tick" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7" />
+              </svg>
+              Công cụ phân tích chiến thuật HLV đối thủ
+            </li>
+          </ul>
+
+          <a href="./contact.html" class="btn btn-ghost mt-auto w-full">Liên hệ tư vấn</a>
+        </li>
+      </ul>
+    </section>
+
+
+    <!-- === CÂU HỎI THƯỜNG GẶP (ACCORDION) ====================== -->
+    <section id="cau-hoi" data-reveal class="section grid gap-12 lg:grid-cols-[1fr_1.4fr]" aria-labelledby="faq-title">
+      <div>
+        <p class="eyebrow">06 // Hỏi đáp</p>
+        <h2 id="faq-title" class="mt-4 text-3xl font-light sm:text-4xl tracking-tight">Điều game thủ hay hỏi <span class="font-medium italic">khi sử dụng</span></h2>
+        <p class="mt-4 text-muted">Chưa thấy câu của mình? Gửi câu hỏi, đội ngũ eFootball Hub sẽ hỗ trợ bạn ngay.</p>
+      </div>
+
+      <div class="divide-y divide-line border-y border-line">
+        <div class="py-6">
+          <h3 class="font-display text-base font-bold">
+            <button type="button" data-faq-trigger
+                    id="faq-t1" aria-controls="faq-p1" aria-expanded="false"
+                    class="faq-trigger flex w-full items-center justify-between gap-4 text-left">
+              <span>Dữ liệu có cập nhật theo bảo trì thứ Năm của Konami không?</span>
+              <svg class="faq-icon h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </h3>
+          <div id="faq-p1" role="region" aria-labelledby="faq-t1" hidden>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Có. Hệ thống tự động đồng bộ dữ liệu chỉ số, thẻ mới và bản cập nhật phong độ (Live Update A/B/C) ngay sau khi Konami hoàn tất bảo trì thứ Năm hàng tuần.</p>
+          </div>
+        </div>
+        <div class="py-6">
+          <h3 class="font-display text-base font-bold">
+            <button type="button" data-faq-trigger
+                    id="faq-t2" aria-controls="faq-p2" aria-expanded="false"
+                    class="faq-trigger flex w-full items-center justify-between gap-4 text-left">
+              <span>Người mới chơi (Newbie) có tự build được điểm cộng tối ưu không?</span>
+              <svg class="faq-icon h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </h3>
+          <div id="faq-p2" role="region" aria-labelledby="faq-t2" hidden>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Hoàn toàn được. Hệ thống có sẵn nút gợi ý Auto Meta phân bổ điểm thông minh theo từng vị trí giúp bạn đạt OVR cao nhất mà không sợ cộng nhầm điểm.</p>
+          </div>
+        </div>
+        <div class="py-6">
+          <h3 class="font-display text-base font-bold">
+            <button type="button" data-faq-trigger
+                    id="faq-t3" aria-controls="faq-p3" aria-expanded="false"
+                    class="faq-trigger flex w-full items-center justify-between gap-4 text-left">
+              <span>Có thể xuất danh sách cầu thủ hoặc chia sẻ đội hình cho bạn bè không?</span>
+              <svg class="faq-icon h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </h3>
+          <div id="faq-p3" role="region" aria-labelledby="faq-t3" hidden>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Có. Bạn có thể xuất toàn bộ danh sách cầu thủ và chỉ số ra định dạng CSV/Excel hoặc in/lưu thẻ cầu thủ điện tử để gửi qua Zalo, Messenger.</p>
+          </div>
+        </div>
+        <div class="py-6">
+          <h3 class="font-display text-base font-bold">
+            <button type="button" data-faq-trigger
+                    id="faq-t4" aria-controls="faq-p4" aria-expanded="false"
+                    class="faq-trigger flex w-full items-center justify-between gap-4 text-left">
+              <span>Dữ liệu thẻ từ các phiên bản eFootball cũ có bị mất không?</span>
+              <svg class="faq-icon h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </h3>
+          <div id="faq-p4" role="region" aria-labelledby="faq-t4" hidden>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Không. Cơ sở dữ liệu lưu trữ lịch sử tất cả các mùa thẻ từ eFootball 2024, 2025 đến nay để bạn dễ dàng so sánh các phiên bản thẻ khác nhau.</p>
+          </div>
+        </div>
+        <div class="py-6">
+          <h3 class="font-display text-base font-bold">
+            <button type="button" data-faq-trigger
+                    id="faq-t5" aria-controls="faq-p5" aria-expanded="false"
+                    class="faq-trigger flex w-full items-center justify-between gap-4 text-left">
+              <span>Chỉ số trên mobile và PC/Console có giống nhau không?</span>
+              <svg class="faq-icon h-4 w-4 shrink-0 text-muted" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
+            </button>
+          </h3>
+          <div id="faq-p5" role="region" aria-labelledby="faq-t5" hidden>
+            <p class="mt-3 text-sm text-muted leading-relaxed">Konami sử dụng chung một hệ thống chỉ số cho tất cả các nền tảng (Cross-platform). Do đó các công thức điểm cộng và chỉ số OVR trên eFootball Hub chuẩn xác 100% cho cả Mobile và Console/PC.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- === CTA ================================================ -->
+    <section id="cta" class="section" aria-labelledby="cta-title">
+      <div class="border border-line bg-brand-600 px-6 py-16 text-center sm:px-12 text-white">
+        <p class="text-[10px] font-mono font-bold uppercase tracking-[0.3em] text-accent-300 mb-4">SEASON 2026 // META DIVISION</p>
+        <h2 id="cta-title" class="mx-auto max-w-2xl text-3xl font-light text-white sm:text-4xl tracking-tight">
+          Mùa giải Division năm nay đừng <span class="font-medium italic text-accent-300">nâng bừa điểm cộng</span> nữa
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl text-neutral-300 leading-relaxed">
+          Truy cập ngay cơ sở dữ liệu eFootball Hub. Tối ưu hóa đội hình và tự tin bứt phá thứ hạng.
+        </p>
+
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+          <a href="./app.html" class="btn btn-lg bg-white text-ink hover:bg-neutral-200 border border-white">Khám phá Database</a>
+          <a href="./contact.html" class="btn btn-lg border border-white text-white hover:bg-white/10">Liên hệ & Hợp tác</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="border-t border-line bg-surface-alt">
+    <div class="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="./index.html" class="flex items-center gap-3">
+          <span class="grid h-8 w-8 place-items-center bg-brand-600 rotate-45 text-white">
+            <span class="-rotate-45 font-display text-sm font-bold">eF</span>
+          </span>
+          <span class="font-display text-xl font-bold tracking-[0.2em] uppercase">eFootball Hub</span>
+        </a>
+        <p class="mt-4 max-w-xs text-xs text-muted leading-relaxed uppercase tracking-wider font-mono">Cổng thông tin & Cơ sở dữ liệu eFootball 2026 // Đại học Mở TP.HCM.</p>
+      </div>
+
+      <nav aria-labelledby="footer-sp">
+        <h2 id="footer-sp" class="text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Tính năng</h2>
+        <ul class="mt-4 flex flex-col gap-2 text-xs font-semibold uppercase tracking-wider">
+          <li><a href="./index.html#tinh-nang" class="link-nav">Cơ sở dữ liệu</a></li>
+          <li><a href="./pricing.html" class="link-nav">Gói Pro & eCoins</a></li>
+          <li><a href="./index.html#cach-hoat-dong" class="link-nav">Cách hoạt động</a></li>
+          <li><a href="./app.html" class="link-nav font-bold text-accent-500 dark:text-accent-400">Database Cầu thủ</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-ht">
+        <h2 id="footer-ht" class="text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Hỗ trợ</h2>
+        <ul class="mt-4 flex flex-col gap-2 text-xs font-semibold uppercase tracking-wider">
+          <li><a href="./index.html#cau-hoi" class="link-nav">Câu hỏi thường gặp</a></li>
+          <li><a href="./contact.html" class="link-nav">Gửi yêu cầu hỗ trợ</a></li>
+          <li><a href="tel:+842839300072" class="link-nav font-mono">028 3930 0072</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Địa chỉ</h2>
+        <address class="mt-4 text-xs not-italic text-muted uppercase tracking-wider font-mono leading-relaxed">
+          Trường Đại học Mở TP.HCM<br />
+          97 Võ Văn Tần, Phường Võ Thị Sáu<br />
+          Quận 3, TP. Hồ Chí Minh
+        </address>
+      </div>
+    </div>
+
+    <div class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 text-[10px] font-mono uppercase tracking-widest text-muted">
+        <p>© 2026 eFOOTBALL HUB // TRƯỜNG ĐẠI HỌC MỞ TP.HCM</p>
+        <p>GEOMETRIC BALANCE EDITION</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nút lên đầu trang -->
+  <button type="button" id="nut-len-dau" class="to-top" aria-label="Lên đầu trang">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="./js/main.bundle.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Liên hệ & Hỗ trợ — eFootball Hub</title>
+  <meta name="description" content="Gửi yêu cầu hỗ trợ, tư vấn gói Pro hoặc hợp tác giải đấu eFootball: phản hồi trong 2 giờ, hỗ trợ tối ưu đội hình và đồng hành leo rank." />
+  <meta property="og:title" content="Liên hệ & Hỗ trợ — eFootball Hub" />
+  <meta property="og:description" content="Gửi yêu cầu hỗ trợ, tư vấn gói Pro hoặc hợp tác giải đấu eFootball: phản hồi trong 2 giờ, hỗ trợ tối ưu đội hình và đồng hành leo rank." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Chống nháy trắng khi tải trang tối -->
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem("theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (theme === "dark" || (!theme && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        } else {
+          document.documentElement.classList.remove("dark");
+        }
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+
+<body>
+
+  <!-- BUỔI 4 · Tính năng 2 — mốc theo dõi cuộn trang -->
+  <div id="nav-sentinel" aria-hidden="true" class="h-px w-full"></div>
+
+  <!-- Link bỏ qua điều hướng -->
+  <a href="#main"
+     id="skip-to-main"
+     class="btn btn-primary sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50">
+    Bỏ qua đến nội dung chính
+  </a>
+
+
+  <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+  <header class="sticky top-0 z-40 border-b border-line bg-surface/85 backdrop-blur">
+    <nav class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4"
+         aria-label="Điều hướng chính">
+
+      <a href="./index.html" class="flex items-center gap-3" id="nav-logo">
+        <span class="grid h-8 w-8 place-items-center bg-brand-600 rotate-45 text-white transition-transform hover:rotate-90">
+          <span class="-rotate-45 font-display text-sm font-bold">eF</span>
+        </span>
+        <span class="font-display text-xl font-bold tracking-[0.2em] uppercase">eFootball Hub</span>
+      </a>
+
+      <!-- Menu desktop -->
+      <ul class="hidden items-center gap-8 text-[11px] font-semibold uppercase tracking-widest lg:flex">
+        <li><a href="./index.html#tinh-nang" class="link-nav">Tính năng</a></li>
+        <li><a href="./index.html#cach-hoat-dong" class="link-nav">Cách hoạt động</a></li>
+        <li><a href="./pricing.html" class="link-nav">Gói Pro & eCoins</a></li>
+        <li><a href="./contact.html" class="link-nav font-bold text-accent-500 hover:text-ink dark:text-accent-400" aria-current="page">Liên hệ & Hỗ trợ</a></li>
+        <li><a href="./app.html" class="link-nav font-bold text-accent-500 hover:text-ink dark:text-accent-400">Database Cầu thủ</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <!-- Nút bật/tắt nền tối -->
+        <button type="button" id="nut-nen-toi"
+                class="grid h-10 w-10 place-items-center border border-line hover:border-ink transition-colors"
+                aria-pressed="false" aria-label="Chuyển nền sáng / nền tối">
+          <svg class="h-4 w-4 dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+          </svg>
+          <svg class="hidden h-4 w-4 dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
+          </svg>
+        </button>
+
+        <a href="./app.html" class="btn btn-primary hidden lg:inline-flex">Khám phá Database</a>
+
+        <!-- Nút hamburger -->
+        <button type="button"
+                id="btn-hamburger"
+                class="grid h-10 w-10 place-items-center border border-line lg:hidden"
+                aria-expanded="false" aria-controls="nav-mobile" aria-label="Mở menu">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Menu mobile -->
+    <div id="nav-mobile" class="hidden border-t border-line px-5 pb-6 pt-4 lg:hidden">
+      <ul class="flex flex-col gap-1 text-xs font-semibold uppercase tracking-wider">
+        <li><a href="./index.html#tinh-nang" class="block px-3 py-2.5 hover:bg-surface-alt">Tính năng</a></li>
+        <li><a href="./index.html#cach-hoat-dong" class="block px-3 py-2.5 hover:bg-surface-alt">Cách hoạt động</a></li>
+        <li><a href="./pricing.html" class="block px-3 py-2.5 hover:bg-surface-alt">Gói Pro & eCoins</a></li>
+        <li><a href="./contact.html" class="block px-3 py-2.5 font-bold text-accent-500 hover:bg-surface-alt dark:text-accent-400">Liên hệ & Hỗ trợ</a></li>
+        <li><a href="./app.html" class="block px-3 py-2.5 font-bold text-accent-500 hover:bg-surface-alt dark:text-accent-400">Database Cầu thủ</a></li>
+      </ul>
+      <a href="./app.html" class="btn btn-primary btn-lg mt-4 w-full">Khám phá Database</a>
+    </div>
+  </header>
+
+
+  <main id="main">
+
+    <!-- === TRANG LIÊN HỆ ====================================== -->
+    <section class="section grid gap-12 lg:grid-cols-[1.3fr_1fr]" aria-labelledby="lienhe-title">
+
+      <div>
+        <p class="eyebrow">CONSULTATION & ESPORTS SUPPORT</p>
+        <h1 id="lienhe-title" class="mt-4 text-4xl font-light sm:text-5xl tracking-tight">Đồng hành cùng game thủ <span class="font-medium italic">& CLB eSports</span></h1>
+        <p class="mt-4 text-base text-muted leading-relaxed">
+          Gửi thông tin cho chúng tôi, đội ngũ kỹ thuật eFootball Hub sẽ liên hệ hỗ trợ trong 2 giờ làm việc.
+        </p>
+
+        <!-- Form liên hệ tư vấn -->
+        <form class="mt-10 grid gap-6 sm:grid-cols-2" id="form-tu-van" novalidate>
+
+          <div>
+            <label class="field-label font-mono text-xs uppercase tracking-wider" for="ho-ten">
+              Họ và tên / Nickname <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input class="field-input" id="ho-ten" name="hoTen" type="text" required=""
+                   autocomplete="name" aria-describedby="ho-ten-error" placeholder="VD: Nguyễn Văn Nam (NamPro)" />
+            <p class="field-error font-mono text-xs" id="ho-ten-error" role="alert"></p>
+          </div>
+
+          <div>
+            <label class="field-label font-mono text-xs uppercase tracking-wider" for="dien-thoai">
+              Số điện thoại <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <input class="field-input" id="dien-thoai" name="dienThoai" type="tel" required=""
+                   pattern="0[0-9]{9}" inputmode="numeric" autocomplete="tel"
+                   placeholder="0912 345 678"
+                   aria-describedby="dien-thoai-hint dien-thoai-error" />
+            <p class="mt-1.5 text-xs text-muted" id="dien-thoai-hint">
+              10 chữ số, bắt đầu bằng 0. Dùng để liên hệ trao đổi tư vấn qua Zalo / điện thoại.
+            </p>
+            <p class="field-error font-mono text-xs" id="dien-thoai-error" role="alert"></p>
+          </div>
+
+          <div>
+            <label class="field-label font-mono text-xs uppercase tracking-wider" for="email">Email</label>
+            <input class="field-input" id="email" name="email" type="email"
+                   autocomplete="email" placeholder="gameplay@vidu.com"
+                   aria-describedby="email-hint email-error" />
+            <p class="mt-1.5 text-xs text-muted" id="email-hint">Để nhận thông tin kích hoạt gói Pro hoặc API key. Không bắt buộc.</p>
+            <p class="field-error font-mono text-xs" id="email-error" role="alert"></p>
+          </div>
+
+          <div>
+            <label class="field-label font-mono text-xs uppercase tracking-wider" for="ten-vua">Tên Clan / CLB eSports</label>
+            <input class="field-input" id="ten-vua" name="tenVua" type="text"
+                   placeholder="VD: OU eSports Team, Saigon Gamers..."
+                   autocomplete="organization" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="field-label font-mono text-xs uppercase tracking-wider" for="quy-mo">
+              Quy mô & Nhu cầu <span class="text-danger" aria-hidden="true">*</span>
+            </label>
+            <select class="field-input" id="quy-mo" name="quyMo" required=""
+                    aria-describedby="quy-mo-hint quy-mo-error">
+              <option value="">— Chọn nhu cầu của bạn —</option>
+              <option value="nho">Tài khoản cá nhân (Starter Hub / Pro Scout)</option>
+              <option value="vua">Clan / Đội tuyển sinh viên (5 – 20 thành viên)</option>
+              <option value="chuoi">Ban tổ chức giải đấu eSports / Hội quán Game</option>
+              <option value="chua-ro">Cần hỗ trợ kỹ thuật hoặc tính năng khác</option>
+            </select>
+            <p class="mt-1.5 text-xs text-muted" id="quy-mo-hint">Chọn nhu cầu để chúng tôi chuẩn bị tài liệu hướng dẫn phù hợp.</p>
+            <p class="field-error font-mono text-xs" id="quy-mo-error" role="alert"></p>
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="field-label font-mono text-xs uppercase tracking-wider" for="noi-dung">Mục tiêu & Đội hình cần tối ưu</label>
+            <textarea class="field-input" id="noi-dung" name="noiDung" rows="4"
+                      aria-describedby="noi-dung-hint"
+                      placeholder="Ví dụ: cần tư vấn nâng điểm cho dàn thẻ Epic 2026, hỗ trợ data tổ chức giải đấu nội bộ sinh viên ĐH Mở..."></textarea>
+            <p class="mt-1.5 text-xs text-muted" id="noi-dung-hint">
+              Mô tả chi tiết để chuyên viên chuẩn bị giải pháp chiến thuật phù hợp nhất trước khi liên hệ.
+            </p>
+          </div>
+
+          <div class="flex items-start gap-3 sm:col-span-2 border border-line p-4 bg-surface-alt">
+            <input class="mt-1 h-4 w-4 shrink-0 rounded-none accent-brand-600"
+                   id="dong-y" name="dongY" type="checkbox" required=""
+                   aria-describedby="dong-y-hint dong-y-error" />
+            <div>
+              <label class="field-label cursor-pointer text-sm font-medium" for="dong-y">
+                Đồng ý để eFootball Hub liên hệ hỗ trợ <span class="text-danger" aria-hidden="true">*</span>
+              </label>
+              <p class="mt-1 text-xs text-muted" id="dong-y-hint">
+                Chỉ liên hệ tư vấn đúng theo nội dung này. Cam kết bảo mật thông tin tài khoản của bạn.
+              </p>
+              <p class="field-error font-mono text-xs" id="dong-y-error" role="alert"></p>
+            </div>
+          </div>
+
+          <div class="sm:col-span-2">
+            <button class="btn btn-primary btn-lg w-full sm:w-auto" type="submit" id="btn-submit">
+              Gửi yêu cầu hỗ trợ
+            </button>
+            <p class="mt-3 text-xs text-muted">Dấu <span class="text-danger" aria-hidden="true">*</span> là trường bắt buộc.</p>
+          </div>
+
+          <!-- Thông báo gửi thành công -->
+          <div id="form-success" class="hidden sm:col-span-2 border-2 border-brand-600 bg-surface p-6 text-ink" role="status">
+            <div class="flex items-start gap-4">
+              <div class="h-6 w-6 shrink-0 bg-brand-600 text-white grid place-items-center">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-base uppercase tracking-wider">Đã nhận yêu cầu hỗ trợ thành công!</h3>
+                <p class="mt-1 text-sm text-muted leading-relaxed">Chuyên viên phân tích eFootball Hub sẽ liên hệ với bạn trong vòng 2 giờ làm việc qua Zalo hoặc số điện thoại đã cung cấp.</p>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- Cột phải: thông tin liên hệ trực tiếp -->
+      <div class="card h-full flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between border-b border-line pb-4">
+            <h2 class="font-display text-lg font-bold">Liên hệ trực tiếp</h2>
+            <span class="text-[10px] font-mono uppercase tracking-widest text-muted">HOTLINE KỸ THUẬT</span>
+          </div>
+          <p class="mt-4 text-sm text-muted leading-relaxed">Cần giải đáp nhanh về bản cập nhật thẻ thứ Năm hoặc cách kích hoạt gói Pro? Liên hệ ngay với chúng tôi.</p>
+
+          <dl class="mt-6 flex flex-col gap-6 text-sm">
+            <div class="border-b border-line pb-4">
+              <dt class="text-[10px] font-mono uppercase tracking-widest text-muted">Điện thoại hotline</dt>
+              <dd class="mt-1.5"><a class="link-nav font-mono text-xl font-bold text-accent-500 dark:text-accent-400" href="tel:+842839300072">028 3930 0072</a></dd>
+            </div>
+            <div class="border-b border-line pb-4">
+              <dt class="text-[10px] font-mono uppercase tracking-widest text-muted">Hòm thư điện tử</dt>
+              <dd class="mt-1.5"><a class="link-nav font-mono font-medium" href="mailto:hotro@efootballhub.vn">hotro@efootballhub.vn</a></dd>
+            </div>
+            <div class="border-b border-line pb-4">
+              <dt class="text-[10px] font-mono uppercase tracking-widest text-muted">Khung giờ tiếp nhận</dt>
+              <dd class="mt-1.5 text-muted leading-relaxed">Thứ Hai đến Thứ Bảy: 08:00 – 21:00.<br /><span class="text-ink font-semibold">Chủ Nhật & Ngày bảo trì:</span> Trực tiếp nhận hỗ trợ giải đấu.</dd>
+            </div>
+            <div>
+              <dt class="text-[10px] font-mono uppercase tracking-widest text-muted">Trụ sở & Văn phòng cộng đồng</dt>
+              <dd class="mt-1.5 text-muted">
+                <address class="not-italic font-mono text-xs uppercase tracking-wider leading-relaxed">
+                  Trường Đại học Mở TP.HCM<br />
+                  97 Võ Văn Tần, Phường Võ Thị Sáu<br />
+                  Quận 3, TP. Hồ Chí Minh
+                </address>
+              </dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="mt-8 border-t border-line pt-6 bg-surface-alt -mx-6 -mb-6 p-6">
+          <p class="text-xs font-mono uppercase tracking-wider text-muted">Hỗ trợ giao lưu trực tiếp tại CLB eSports Trường Đại học Mở TP.HCM.</p>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- === SAU KHI GỬI THÌ SAO ================================ -->
+    <section class="section" aria-labelledby="quy-trinh-title">
+      <div class="max-w-2xl">
+        <p class="eyebrow">WORKFLOW // NEXT STEPS</p>
+        <h2 id="quy-trinh-title" class="mt-4 text-3xl font-light sm:text-4xl tracking-tight">Ba bước tiếp nhận, <span class="font-medium italic">nhanh chóng & chuẩn xác</span></h2>
+      </div>
+
+      <ol class="mt-12 grid gap-6 sm:grid-cols-3">
+        <li class="card">
+          <span class="badge bg-brand-600 text-white">BƯỚC 01</span>
+          <h3 class="mt-4 font-display text-lg font-bold">Phản hồi trong 2 giờ</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Xác định rõ nhu cầu: tối ưu điểm cầu thủ cá nhân, quản lý tài khoản clan hay cung cấp data giải đấu.</p>
+        </li>
+        <li class="card">
+          <span class="badge bg-accent-500 text-white">BƯỚC 02</span>
+          <h3 class="mt-4 font-display text-lg font-bold">Phân tích chuyên sâu</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Họp nhanh qua Discord/Zalo hoặc trực tiếp tại ĐH Mở TP.HCM để thống nhất bản build chuẩn Meta.</p>
+        </li>
+        <li class="card">
+          <span class="badge border border-line bg-surface-alt text-ink">BƯỚC 03</span>
+          <h3 class="mt-4 font-display text-lg font-bold">Kích hoạt & Leo Rank</h3>
+          <p class="mt-2 text-sm text-muted leading-relaxed">Cấp quyền truy cập tài khoản Pro, lưu trữ đội hình và hỗ trợ phân tích Meta trong suốt mùa giải.</p>
+        </li>
+      </ol>
+    </section>
+
+  </main>
+
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="border-t border-line bg-surface-alt">
+    <div class="mx-auto grid w-full max-w-6xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-4">
+      <div>
+        <a href="./index.html" class="flex items-center gap-3">
+          <span class="grid h-8 w-8 place-items-center bg-brand-600 rotate-45 text-white">
+            <span class="-rotate-45 font-display text-sm font-bold">eF</span>
+          </span>
+          <span class="font-display text-xl font-bold tracking-[0.2em] uppercase">eFootball Hub</span>
+        </a>
+        <p class="mt-4 max-w-xs text-xs text-muted leading-relaxed uppercase tracking-wider font-mono">Cổng thông tin & Cơ sở dữ liệu eFootball 2026 // Đại học Mở TP.HCM.</p>
+      </div>
+
+      <nav aria-labelledby="footer-sp">
+        <h2 id="footer-sp" class="text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Sản phẩm</h2>
+        <ul class="mt-4 flex flex-col gap-2 text-xs font-semibold uppercase tracking-wider">
+          <li><a href="./index.html#tinh-nang" class="link-nav">Tính năng</a></li>
+          <li><a href="./pricing.html" class="link-nav">Gói Pro & eCoins</a></li>
+          <li><a href="./index.html#cach-hoat-dong" class="link-nav">Cách hoạt động</a></li>
+          <li><a href="./app.html" class="link-nav">Database Cầu thủ</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-labelledby="footer-ht">
+        <h2 id="footer-ht" class="text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Hỗ trợ</h2>
+        <ul class="mt-4 flex flex-col gap-2 text-xs font-semibold uppercase tracking-wider">
+          <li><a href="./index.html#cau-hoi" class="link-nav">Câu hỏi thường gặp</a></li>
+          <li><a href="./contact.html" class="link-nav font-bold text-accent-500 dark:text-accent-400">Gửi yêu cầu hỗ trợ</a></li>
+          <li><a href="tel:+842839300072" class="link-nav font-mono">028 3930 0072</a></li>
+        </ul>
+      </nav>
+
+      <div>
+        <h2 class="text-[10px] font-bold uppercase tracking-[0.25em] text-muted">Địa chỉ</h2>
+        <address class="mt-4 text-xs not-italic text-muted uppercase tracking-wider font-mono leading-relaxed">
+          Trường Đại học Mở TP.HCM<br />
+          97 Võ Văn Tần, Phường Võ Thị Sáu<br />
+          Quận 3, TP. Hồ Chí Minh
+        </address>
+      </div>
+    </div>
+
+    <div class="border-t border-line">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4 text-[10px] font-mono uppercase tracking-widest text-muted">
+        <p>© 2026 eFOOTBALL HUB // TRƯỜNG ĐẠI HỌC MỞ TP.HCM</p>
+        <p>GEOMETRIC BALANCE EDITION</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Nút lên đầu trang -->
+  <button type="button" id="nut-len-dau" class="to-top" aria-label="Lên đầu trang">
+    <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5M5 12l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script src="./js/main.bundle.js"></script>
+  <script>
+    // Form handling & validation
+    const form = document.getElementById("form-tu-van");
+    const successBox = document.getElementById("form-success");
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        let hasError = false;
+
+        const hoTen = document.getElementById("ho-ten");
+        const hoTenErr = document.getElementById("ho-ten-error");
+        if (!hoTen.value.trim()) {
+          hoTen.setAttribute("aria-invalid", "true");
+          hoTenErr.textContent = "Vui lòng nhập họ và tên / nickname";
+          hasError = true;
+        } else {
+          hoTen.removeAttribute("aria-invalid");
+          hoTenErr.textContent = "";
+        }
+
+        const dienThoai = document.getElementById("dien-thoai");
+        const dienThoaiErr = document.getElementById("dien-thoai-error");
+        const phoneVal = dienThoai.value.trim();
+        const phoneRegex = /^0[0-9]{9}$/;
+        if (!phoneVal) {
+          dienThoai.setAttribute("aria-invalid", "true");
+          dienThoaiErr.textContent = "Vui lòng nhập số điện thoại";
+          hasError = true;
+        } else if (!phoneRegex.test(phoneVal)) {
+          dienThoai.setAttribute("aria-invalid", "true");
+          dienThoaiErr.textContent = "Số điện thoại phải gồm 10 chữ số và bắt đầu bằng số 0";
+          hasError = true;
+        } else {
+          dienThoai.removeAttribute("aria-invalid");
+          dienThoaiErr.textContent = "";
+        }
+
+        const quyMo = document.getElementById("quy-mo");
+        const quyMoErr = document.getElementById("quy-mo-error");
+        if (!quyMo.value) {
+          quyMo.setAttribute("aria-invalid", "true");
+          quyMoErr.textContent = "Vui lòng chọn nhu cầu hỗ trợ";
+          hasError = true;
+        } else {
+          quyMo.removeAttribute("aria-invalid");
+          quyMoErr.textContent = "";
+        }
+
+        const dongY = document.getElementById("dong-y");
+        const dongYErr = document.getElementById("dong-y-error");
+        if (!dongY.checked) {
+          dongYErr.textContent = "Bạn cần đồng ý để chúng tôi liên hệ hỗ trợ";
+          hasError = true;
+        } else {
+          dongYErr.textContent = "";
+        }
+
+        if (!hasError) {
+          if (successBox) {
+            successBox.classList.remove("hidden");
+            successBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+          const submitBtn = document.getElementById("btn-submit");
+          if (submitBtn) {
+            submitBtn.disabled = true;
+            submitBtn.textContent = "Đã gửi thông tin";
+          }
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>

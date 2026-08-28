@@ -1,0 +1,218 @@
+[
+  {
+    "id": "EF-2607-101",
+    "trader": "Lionel Messi (Inter Miami)",
+    "category": "Tiền đạo",
+    "status": "dang-can",
+    "weight": 105,
+    "amount": 2500000,
+    "date": "2026-07-24"
+  },
+  {
+    "id": "EF-2607-102",
+    "trader": "Erling Haaland (Man City)",
+    "category": "Tiền đạo",
+    "status": "da-chot",
+    "weight": 103,
+    "amount": 2200000,
+    "date": "2026-07-23"
+  },
+  {
+    "id": "EF-2607-103",
+    "trader": "Kylian Mbappé (Real Madrid)",
+    "category": "Tiền đạo",
+    "status": "da-chot",
+    "weight": 104,
+    "amount": 2400000,
+    "date": "2026-07-22"
+  },
+  {
+    "id": "EF-2607-104",
+    "trader": "Patrick Vieira (Arsenal)",
+    "category": "Tiền vệ",
+    "status": "dang-can",
+    "weight": 104,
+    "amount": 2350000,
+    "date": "2026-07-21"
+  },
+  {
+    "id": "EF-2607-105",
+    "trader": "Ruud Gullit (AC Milan)",
+    "category": "Tiền vệ",
+    "status": "dang-can",
+    "weight": 104,
+    "amount": 2450000,
+    "date": "2026-07-20"
+  },
+  {
+    "id": "EF-2607-106",
+    "trader": "Jude Bellingham (Real Madrid)",
+    "category": "Tiền vệ",
+    "status": "da-chot",
+    "weight": 102,
+    "amount": 1950000,
+    "date": "2026-07-20"
+  },
+  {
+    "id": "EF-2607-107",
+    "trader": "Kevin De Bruyne (Man City)",
+    "category": "Tiền vệ",
+    "status": "da-thanh-toan",
+    "weight": 101,
+    "amount": 1800000,
+    "date": "2026-07-19"
+  },
+  {
+    "id": "EF-2607-108",
+    "trader": "Rodri (Man City)",
+    "category": "Tiền vệ",
+    "status": "da-chot",
+    "weight": 102,
+    "amount": 1900000,
+    "date": "2026-07-19"
+  },
+  {
+    "id": "EF-2607-109",
+    "trader": "Paolo Maldini (AC Milan)",
+    "category": "Hậu vệ",
+    "status": "dang-can",
+    "weight": 103,
+    "amount": 2300000,
+    "date": "2026-07-18"
+  },
+  {
+    "id": "EF-2607-110",
+    "trader": "Alessandro Nesta (Lazio)",
+    "category": "Hậu vệ",
+    "status": "dang-can",
+    "weight": 103,
+    "amount": 2250000,
+    "date": "2026-07-18"
+  },
+  {
+    "id": "EF-2607-111",
+    "trader": "Virgil van Dijk (Liverpool)",
+    "category": "Hậu vệ",
+    "status": "da-chot",
+    "weight": 101,
+    "amount": 1750000,
+    "date": "2026-07-17"
+  },
+  {
+    "id": "EF-2607-112",
+    "trader": "Thibaut Courtois (Real Madrid)",
+    "category": "Thủ môn",
+    "status": "da-chot",
+    "weight": 101,
+    "amount": 1600000,
+    "date": "2026-07-17"
+  },
+  {
+    "id": "EF-2607-113",
+    "trader": "Peter Schmeichel (Man United)",
+    "category": "Thủ môn",
+    "status": "dang-can",
+    "weight": 103,
+    "amount": 2100000,
+    "date": "2026-07-16"
+  },
+  {
+    "id": "EF-2607-114",
+    "trader": "Vinicius Jr (Real Madrid)",
+    "category": "Tiền đạo",
+    "status": "da-thanh-toan",
+    "weight": 101,
+    "amount": 1700000,
+    "date": "2026-07-16"
+  },
+  {
+    "id": "EF-2607-115",
+    "trader": "Cristiano Ronaldo (Al Nassr)",
+    "category": "Tiền đạo",
+    "status": "da-thanh-toan",
+    "weight": 100,
+    "amount": 1650000,
+    "date": "2026-07-15"
+  },
+  {
+    "id": "EF-2607-116",
+    "trader": "Neymar Jr (Santos)",
+    "category": "Tiền đạo",
+    "status": "dang-can",
+    "weight": 103,
+    "amount": 2200000,
+    "date": "2026-07-15"
+  },
+  {
+    "id": "EF-2607-117",
+    "trader": "Luka Modrić (Real Madrid)",
+    "category": "Tiền vệ",
+    "status": "da-thanh-toan",
+    "weight": 100,
+    "amount": 1500000,
+    "date": "2026-07-14"
+  },
+  {
+    "id": "EF-2607-118",
+    "trader": "Theo Hernández (AC Milan)",
+    "category": "Hậu vệ",
+    "status": "da-chot",
+    "weight": 101,
+    "amount": 1650000,
+    "date": "2026-07-14"
+  },
+  {
+    "id": "EF-2607-119",
+    "trader": "Kyle Walker (Man City)",
+    "category": "Hậu vệ",
+    "status": "da-thanh-toan",
+    "weight": 100,
+    "amount": 1450000,
+    "date": "2026-07-13"
+  },
+  {
+    "id": "EF-2607-120",
+    "trader": "Alisson Becker (Liverpool)",
+    "category": "Thủ môn",
+    "status": "da-thanh-toan",
+    "weight": 100,
+    "amount": 1400000,
+    "date": "2026-07-13"
+  },
+  {
+    "id": "EF-2607-121",
+    "trader": "Bukayo Saka (Arsenal)",
+    "category": "Tiền đạo",
+    "status": "da-thanh-toan",
+    "weight": 100,
+    "amount": 1550000,
+    "date": "2026-07-12"
+  },
+  {
+    "id": "EF-2607-122",
+    "trader": "Mohamed Salah (Liverpool)",
+    "category": "Tiền đạo",
+    "status": "da-chot",
+    "weight": 102,
+    "amount": 1850000,
+    "date": "2026-07-12"
+  },
+  {
+    "id": "EF-2607-123",
+    "trader": "Harry Kane (Bayern Munich)",
+    "category": "Tiền đạo",
+    "status": "da-thanh-toan",
+    "weight": 101,
+    "amount": 1750000,
+    "date": "2026-07-11"
+  },
+  {
+    "id": "EF-2607-124",
+    "trader": "Ruben Dias (Man City)",
+    "category": "Hậu vệ",
+    "status": "da-thanh-toan",
+    "weight": 100,
+    "amount": 1500000,
+    "date": "2026-07-11"
+  }
+]
